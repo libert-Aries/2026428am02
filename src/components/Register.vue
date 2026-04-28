@@ -396,30 +396,33 @@ const handleRegister = async () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow-y: auto;
   padding: 40px 20px;
 }
 
 .parallax-container {
   position: relative;
-  z-index: 1;
+  z-index: 10;
   perspective: 1000px;
+  padding: 20px;
 }
 
 .auth-card {
-  background: rgba(15, 12, 41, 0.85);
+  background: rgba(15, 12, 41, 0.9);
   backdrop-filter: blur(20px);
   border-radius: 24px;
-  padding: 40px;
+  padding: 32px;
   width: 100%;
-  max-width: 450px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  max-width: 500px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: 
     0 25px 50px -12px rgba(0, 0, 0, 0.5),
     0 0 0 1px rgba(255, 255, 255, 0.05) inset,
-    0 0 100px rgba(102, 126, 234, 0.1);
+    0 0 100px rgba(240, 147, 251, 0.1);
   transition: transform 0.1s ease-out;
   transform-style: preserve-3d;
+  position: relative;
+  z-index: 20;
 }
 
 .auth-card::before {

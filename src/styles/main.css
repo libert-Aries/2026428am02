@@ -15,7 +15,6 @@ html, body {
 body {
   background: #0f0c29;
   min-height: 100vh;
-  overflow: hidden;
 }
 
 #app {
