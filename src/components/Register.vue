@@ -397,23 +397,27 @@ const handleRegister = async () => {
   align-items: center;
   justify-content: center;
   overflow-y: auto;
-  padding: 40px 20px;
+  padding: clamp(16px, 4vw, 40px) clamp(12px, 3vw, 24px);
+  box-sizing: border-box;
 }
 
 .parallax-container {
   position: relative;
   z-index: 10;
+  padding: clamp(12px, 3vw, 20px);
   perspective: 1000px;
-  padding: 20px;
+  width: 100%;
+  max-width: 520px;
 }
 
 .auth-card {
   background: rgba(15, 12, 41, 0.9);
   backdrop-filter: blur(20px);
-  border-radius: 24px;
-  padding: 32px;
+  border-radius: clamp(16px, 4vw, 24px);
+  padding: clamp(24px, 5vw, 36px);
   width: 100%;
   max-width: 500px;
+  margin: 0 auto;
   border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: 
     0 25px 50px -12px rgba(0, 0, 0, 0.5),
@@ -423,6 +427,7 @@ const handleRegister = async () => {
   transform-style: preserve-3d;
   position: relative;
   z-index: 20;
+  box-sizing: border-box;
 }
 
 .auth-card::before {
@@ -439,14 +444,14 @@ const handleRegister = async () => {
 .logo {
   display: flex;
   justify-content: center;
-  margin-bottom: 20px;
+  margin-bottom: clamp(16px, 4vw, 24px);
 }
 
 .logo-icon {
-  width: 64px;
-  height: 64px;
+  width: clamp(48px, 12vw, 64px);
+  height: clamp(48px, 12vw, 64px);
   background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-  border-radius: 20px;
+  border-radius: clamp(14px, 4vw, 20px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -457,8 +462,8 @@ const handleRegister = async () => {
 }
 
 .logo-icon svg {
-  width: 32px;
-  height: 32px;
+  width: clamp(24px, 6vw, 32px);
+  height: clamp(24px, 6vw, 32px);
   color: white;
 }
 
@@ -473,12 +478,12 @@ const handleRegister = async () => {
 
 .auth-header {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: clamp(20px, 5vw, 32px);
 }
 
 .auth-header h2 {
-  margin: 0 0 8px 0;
-  font-size: 28px;
+  margin: 0 0 clamp(6px, 2vw, 10px) 0;
+  font-size: clamp(22px, 6vw, 30px);
   font-weight: 700;
   background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
   -webkit-background-clip: text;
@@ -489,50 +494,52 @@ const handleRegister = async () => {
 .auth-header p {
   margin: 0;
   color: rgba(255, 255, 255, 0.6);
-  font-size: 14px;
+  font-size: clamp(12px, 3vw, 14px);
 }
 
 .auth-form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: clamp(16px, 4vw, 20px);
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: clamp(6px, 2vw, 10px);
 }
 
 .form-group label {
-  font-size: 14px;
+  font-size: clamp(12px, 3vw, 14px);
   font-weight: 600;
   color: rgba(255, 255, 255, 0.9);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: clamp(6px, 2vw, 10px);
 }
 
 .label-icon {
-  width: 16px;
-  height: 16px;
+  width: clamp(14px, 3vw, 18px);
+  height: clamp(14px, 3vw, 18px);
   color: #f093fb;
 }
 
 .form-group input {
-  padding: 14px 16px;
+  padding: clamp(12px, 3vw, 16px) clamp(14px, 3vw, 18px);
   background: rgba(255, 255, 255, 0.05);
   border: 2px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  font-size: 14px;
+  border-radius: clamp(10px, 3vw, 14px);
+  font-size: clamp(13px, 3vw, 15px);
   color: white;
   transition: all 0.3s ease;
   outline: none;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .form-group input::placeholder {
   color: rgba(255, 255, 255, 0.3);
-  font-size: 13px;
+  font-size: clamp(12px, 3vw, 13px);
 }
 
 .form-group input:focus {
@@ -737,12 +744,12 @@ const handleRegister = async () => {
 }
 
 .btn-primary {
-  padding: 16px 24px;
+  padding: clamp(12px, 3vw, 18px) clamp(20px, 4vw, 28px);
   background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
   color: white;
   border: none;
-  border-radius: 12px;
-  font-size: 16px;
+  border-radius: clamp(10px, 3vw, 14px);
+  font-size: clamp(14px, 3vw, 17px);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -751,7 +758,9 @@ const handleRegister = async () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: clamp(8px, 2vw, 12px);
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .btn-primary::before {
@@ -817,13 +826,13 @@ const handleRegister = async () => {
 .social-login {
   display: flex;
   justify-content: center;
-  gap: 16px;
+  gap: clamp(12px, 3vw, 18px);
 }
 
 .social-btn {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+  width: clamp(44px, 10vw, 52px);
+  height: clamp(44px, 10vw, 52px);
+  border-radius: clamp(10px, 3vw, 14px);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   cursor: pointer;
@@ -831,6 +840,7 @@ const handleRegister = async () => {
   align-items: center;
   justify-content: center;
   transition: all 0.3s ease;
+  box-sizing: border-box;
 }
 
 .social-btn:hover {
@@ -840,35 +850,37 @@ const handleRegister = async () => {
 }
 
 .social-btn svg {
-  width: 22px;
-  height: 22px;
+  width: clamp(18px, 4vw, 24px);
+  height: clamp(18px, 4vw, 24px);
   color: rgba(255, 255, 255, 0.8);
 }
 
 .auth-footer {
-  margin-top: 30px;
+  margin-top: clamp(24px, 5vw, 32px);
   text-align: center;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding-top: 20px;
+  gap: clamp(6px, 2vw, 10px);
+  padding-top: clamp(16px, 4vw, 24px);
   border-top: 1px solid rgba(255, 255, 255, 0.05);
+  flex-wrap: wrap;
 }
 
 .auth-footer p {
   margin: 0;
   color: rgba(255, 255, 255, 0.6);
-  font-size: 14px;
+  font-size: clamp(12px, 3vw, 14px);
 }
 
 .link {
   color: #f093fb;
   text-decoration: none;
   font-weight: 600;
-  font-size: 14px;
+  font-size: clamp(12px, 3vw, 14px);
   transition: all 0.2s ease;
   position: relative;
+  word-break: keep-all;
 }
 
 .link::after {
@@ -890,22 +902,58 @@ const handleRegister = async () => {
   color: #f5a0ff;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 768px) {
   .register-page {
-    padding: 20px 10px;
+    padding: 16px;
+  }
+  
+  .parallax-container {
+    padding: 12px;
   }
   
   .auth-card {
-    padding: 30px 20px;
-    margin: 10px;
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .register-page {
+    padding: 12px 8px;
+  }
+  
+  .parallax-container {
+    padding: 8px;
+  }
+  
+  .auth-card {
+    padding: 20px 16px;
+    border-radius: 16px;
   }
   
   .auth-header h2 {
-    font-size: 24px;
+    font-size: 22px;
   }
   
-  .form-group input::placeholder {
-    font-size: 12px;
+  .logo-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+  
+  .form-group input {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+  
+  .btn-primary {
+    padding: 12px 20px;
+    font-size: 15px;
+  }
+  
+  .social-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
   }
 }
 </style>
