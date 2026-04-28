@@ -29,16 +29,75 @@ describe('User Service', () => {
       expect(result.message).toBe('所有字段都是必填的')
     })
 
-    it('should fail to register with short username', async () => {
-      const result = await userService.register('ab', 'password123', 'test@example.com')
+    it('should fail to register with invalid username format (starts with number)', async () => {
+      const result = await userService.register('123user', 'password123', 'test@example.com')
       expect(result.success).toBe(false)
-      expect(result.message).toBe('用户名至少需要3个字符')
+      expect(result.message).toContain('用户名格式错误')
     })
 
-    it('should fail to register with short password', async () => {
-      const result = await userService.register('testuser', '12345', 'test@example.com')
+    it('should fail to register with invalid username format (contains special chars)', async () => {
+      const result = await userService.register('test-user', 'password123', 'test@example.com')
       expect(result.success).toBe(false)
-      expect(result.message).toBe('密码至少需要6个字符')
+      expect(result.message).toContain('用户名格式错误')
+    })
+
+    it('should fail to register with username too short', async () => {
+      const result = await userService.register('ab', 'password123', 'test@example.com')
+      expect(result.success).toBe(false)
+      expect(result.message).toContain('用户名格式错误')
+    })
+
+    it('should fail to register with username too long', async () => {
+      const longUsername = 'a'.repeat(21)
+      const result = await userService.register(longUsername, 'password123', 'test@example.com')
+      expect(result.success).toBe(false)
+      expect(result.message).toContain('用户名格式错误')
+    })
+
+    it('should fail to register with weak password (only letters)', async () => {
+      const result = await userService.register('testuser', 'password', 'test@example.com')
+      expect(result.success).toBe(false)
+      expect(result.message).toContain('密码格式错误')
+    })
+
+    it('should fail to register with weak password (only numbers)', async () => {
+      const result = await userService.register('testuser', '123456', 'test@example.com')
+      expect(result.success).toBe(false)
+      expect(result.message).toContain('密码格式错误')
+    })
+
+    it('should fail to register with password too short', async () => {
+      const result = await userService.register('testuser', 'a12', 'test@example.com')
+      expect(result.success).toBe(false)
+      expect(result.message).toContain('密码格式错误')
+    })
+
+    it('should register successfully with valid username and strong password', async () => {
+      const validUsernames = [
+        'testuser',
+        'test_user',
+        'TestUser123',
+        'a1_b2_c3',
+        'valid_name_'
+      ]
+
+      const validPasswords = [
+        'password123',
+        'Test1234',
+        'abc123DEF',
+        'p@ssw0rd',
+        'My$ecure1'
+      ]
+
+      for (let i = 0; i < validUsernames.length; i++) {
+        const username = validUsernames[i]
+        const password = validPasswords[i]
+        const email = `user${i}@example.com`
+
+        const result = await userService.register(username, password, email)
+        expect(result.success).toBe(true)
+        expect(result.message).toBe('注册成功')
+      }
     })
 
     it('should fail to register with invalid email', async () => {

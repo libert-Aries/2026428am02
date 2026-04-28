@@ -13,7 +13,7 @@
             id="username"
             v-model="formData.username"
             type="text"
-            placeholder="请输入用户名（至少3个字符）"
+            placeholder="请输入用户名（以字母开头，3-20个字符）"
             :class="{ 'is-invalid': errors.username }"
             @input="clearError('username')"
           />
@@ -40,7 +40,7 @@
               id="password"
               v-model="formData.password"
               :type="showPassword ? 'text' : 'password'"
-              placeholder="请输入密码（至少6个字符）"
+              placeholder="请输入密码（包含字母和数字，至少6个字符）"
               :class="{ 'is-invalid': errors.password }"
               @input="clearError('password')"
             />
@@ -131,14 +131,17 @@ const clearError = (field) => {
   successMessage.value = ''
 }
 
+const USERNAME_REGEX = /^[a-zA-Z][a-zA-Z0-9_]{2,19}$/
+const PASSWORD_REGEX = /^(?=.*[a-zA-Z])(?=.*\d)[a-zA-Z\d@$!%*?&]{6,}$/
+
 const validateForm = () => {
   let isValid = true
   
   if (!formData.username.trim()) {
     errors.username = '请输入用户名'
     isValid = false
-  } else if (formData.username.trim().length < 3) {
-    errors.username = '用户名至少需要3个字符'
+  } else if (!USERNAME_REGEX.test(formData.username.trim())) {
+    errors.username = '用户名格式错误：必须以字母开头，只能包含字母、数字和下划线，长度3-20个字符'
     isValid = false
   }
   
@@ -156,8 +159,8 @@ const validateForm = () => {
   if (!formData.password) {
     errors.password = '请输入密码'
     isValid = false
-  } else if (formData.password.length < 6) {
-    errors.password = '密码至少需要6个字符'
+  } else if (!PASSWORD_REGEX.test(formData.password)) {
+    errors.password = '密码格式错误：必须包含至少一个字母和一个数字，长度至少6个字符'
     isValid = false
   }
   

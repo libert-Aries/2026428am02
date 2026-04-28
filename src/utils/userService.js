@@ -6,6 +6,9 @@ class UserService {
     this.CURRENT_USER_KEY = 'currentUser'
     this.LOGIN_ATTEMPTS_PREFIX = 'login_attempts:'
     this.LOCK_PREFIX = 'lock:'
+    
+    this.USERNAME_REGEX = /^[a-zA-Z][a-zA-Z0-9_]{2,19}$/
+    this.PASSWORD_REGEX = /^(?=.*[a-zA-Z])(?=.*\d)[a-zA-Z\d@$!%*?&]{6,}$/
   }
 
   async register(username, password, email) {
@@ -13,12 +16,18 @@ class UserService {
       return { success: false, message: '所有字段都是必填的' }
     }
 
-    if (username.length < 3) {
-      return { success: false, message: '用户名至少需要3个字符' }
+    if (!this.USERNAME_REGEX.test(username)) {
+      return { 
+        success: false, 
+        message: '用户名格式错误：必须以字母开头，只能包含字母、数字和下划线，长度3-20个字符' 
+      }
     }
 
-    if (password.length < 6) {
-      return { success: false, message: '密码至少需要6个字符' }
+    if (!this.PASSWORD_REGEX.test(password)) {
+      return { 
+        success: false, 
+        message: '密码格式错误：必须包含至少一个字母和一个数字，长度至少6个字符' 
+      }
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
